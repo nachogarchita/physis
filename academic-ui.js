@@ -1,6 +1,7 @@
 /* PHYSIS 0.2 — UI extensions, preserving v0.1 data keys. */
 function installAcademicUI(){
- const C=AcademicCore,oldLesson=lesson,oldSpace=space,oldLearn=learn;
+ const C=AcademicCore,oldLesson=lesson,oldSpace=space,oldHome=home;
+ home=function(){oldHome();const panel=document.createElement('section');panel.className='section grid two';panel.innerHTML='<a class="tile" href="#carrera"><span class="num">NUEVO · 0.2</span><h2>Mi carrera</h2><p>Álgebra, Análisis Matemático y Física: recorridos conectados.</p></a><a class="tile" href="#visualizar"><span class="num">NUEVO · 0.2</span><h2>Matemáticas visuales</h2><p>Transformaciones, tangentes y sumas de Riemann.</p></a>';main.append(panel)};
  nav.splice(4,0,['carrera','Mi carrera','▤'],['visualizar','Matemáticas visuales','◈']);
  function section(title,body){return '<h2>'+esc(title)+'</h2><p>'+esc(body)+'</p>'}
  lesson=function(n){
@@ -9,9 +10,10 @@ function installAcademicUI(){
  function enrich(i){
  const visual=['Transformaciones lineales','Cambio de base','Álgebra lineal','Bases y dimensión'].includes(n)?'Transformaciones':['Funciones','Límites','Continuidad','Cálculo diferencial'].includes(n)?'Derivada':n==='Cálculo integral'?'Integral':'';
  const q='<details class="panel section"><summary>Comprobación conceptual</summary><p>'+esc(m.challenge)+'</p><details class="section"><summary>Ver respuesta razonada</summary><p>'+esc(m.answer)+'</p></details></details>';
+ const tool=LESSONS[n]?.[6];const toolLink=tool?'<a class="secondary" href="'+route(TOOLS.includes(tool)?'herramientas':'laboratorio',tool)+'">Abrir '+esc(tool)+' →</a>':'';
  const refs='<div class="section"><a href="'+esc(m.source)+'" target="_blank" rel="noopener noreferrer">Fuente de estudio recomendada ↗</a></div>';
  const modes=[section('Intuición',m.intro)+section('Ejemplo',m.example)+section('Aplicación',m.application),section('Idea central',m.intro)+section('Definición formal',m.definition)+'<div class="formula">'+esc(m.formula)+'</div>'+section('Deducción',m.proof)+section('Ejemplo resuelto',m.example)+section('Aplicación física',m.application)+section('Errores y límites',m.error),section('Definición',m.definition)+'<div class="formula">'+esc(m.formula)+'</div>'+section('Demostración o justificación',m.proof)+section('Hipótesis y dominio',m.error),section('Aplicación del modelo',m.application)+section('Alcance y límites',m.error)+'<p>Una aplicación teórica no equivale a una actividad experimental validada.</p>',section('Idea central',m.intro)+'<div class="formula">'+esc(m.formula)+'</div>'+section('Recordá',m.error)];
- original.innerHTML=modes[i]+q+refs+'<div class="actions">'+(visual?'<a class="secondary" href="'+route('visualizar',visual)+'">Visualizar →</a>':'')+(C.generators[n]?'<a class="primary" href="'+route('practicar',n)+'">Practicar este tema →</a>':'')+'</div>';
+ original.innerHTML=modes[i]+q+refs+'<div class="actions">'+(visual?'<a class="secondary" href="'+route('visualizar',visual)+'">Visualizar →</a>':'')+(C.generators[n]?'<a class="primary" href="'+route('practicar',n)+'">Practicar este tema →</a>':'')+toolLink+'</div>';
  modeBtns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
  }
  $('#modes').onclick=e=>{if(e.target.dataset.mode!==undefined)enrich(+e.target.dataset.mode)};enrich(1);
